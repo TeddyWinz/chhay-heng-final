@@ -1,0 +1,45 @@
+<nav class="bg-gray-900 shadow-xl fixed top-0 w-full z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-16 items-center">
+      <div class="flex items-center">
+        <span class="text-3xl font-extrabold text-white tracking-wide">Teddy Phone</span>
+      </div>
+
+      <div class="hidden md:flex space-x-8 items-center">
+        <a routerLink="/" class="text-gray-300 hover:text-white transition duration-300">Home</a>
+        <a routerLink="/about" class="text-gray-300 hover:text-white transition duration-300">About</a>
+        <a routerLink="/contact" class="text-gray-300 hover:text-white transition duration-300">Contact</a>
+        
+        <a routerLink="/cart" class="relative">
+          <button class="flex items-center text-gray-300 hover:text-white transition duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386a.75.75 0 01.707.517L5.91 7.5h12.18a.75.75 0 01.728.939l-1.5 6A.75.75 0 0116.594 15H7.406a.75.75 0 01-.728-.561L4.5 4.5H2.25m16.5 13.5a1.125 1.125 0 11-2.25 0 1.125 1.125 0 012.25 0zm-10.5 0a1.125 1.125 0 11-2.25 0 1.125 1.125 0 012.25 0z" />
+            </svg>
+            <span class="absolute top-0 right-0 transform translate-x-1/2 -translate-y-1/2 px-2 py-0.5 text-xs font-bold leading-none text-red-100 bg-red-600 rounded-full">{{cardList.length}}</span>
+          </button>
+        </a>
+      </div>
+
+      <div class="md:hidden flex items-center space-x-4">
+        <a routerLink="/cart" class="relative">
+          <button class="flex items-center text-gray-300 hover:text-white transition duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386a.75.75 0 01.707.517L5.91 7.5h12.18a.75.75 0 01.728.939l-1.5 6A.75.75 0 0116.594 15H7.406a.75.75 0 01-.728-.561L4.5 4.5H2.25m16.5 13.5a1.125 1.125 0 11-2.25 0 1.125 1.125 0 012.25 0zm-10.5 0a1.125 1.125 0 11-2.25 0 1.125 1.125 0 012.25 0z" />
+            </svg>
+            <span class="absolute top-0 right-0 transform translate-x-1/2 -translate-y-1/2 px-2 py-0.5 text-xs font-bold leading-none text-red-100 bg-red-600 rounded-full">{{cardList.length}}</span>
+          </button>
+        </a>
+        <button (click)="toggleMenu()" class="text-gray-300 focus:outline-none text-3xl">
+          ☰
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="isMenuOpen" class="md:hidden px-4 pb-4 bg-gray-800">
+    <a routerLink="/" class="block py-2 text-gray-300 hover:text-white transition duration-300">Home</a>
+    <a routerLink="/about" class="block py-2 text-gray-300 hover:text-white transition duration-300">About</a>
+    <a routerLink="/contact" class="block py-2 text-gray-300 hover:text-white transition duration-300">Contact</a>
+    <button class="w-full mt-2 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition duration-300">Login</button>
+  </div>
+</nav>
